@@ -1,13 +1,19 @@
-# Folder to PPTX 2.2 — Via WebView fix
+# Folder to PPTX 2.3 — Android / Via download diagnostics and fallback
 
-## Important repair
-Version 2.1 removed the `dlAlt` link from index.html but the JavaScript still attempted to access it. That null reference could stop the file-selection/download UI. Version 2.2 removes those stale references.
+## What changed
+- The service worker now distinguishes a genuinely missing OPFS file (404) from a storage/runtime failure (500), and returns the actual error text.
+- The app checks the service-worker download URL with a lightweight HEAD request before showing it as the primary download.
+- A second **Alternate download** link is prepared from the already-created OPFS `File` object. It references the disk-backed file through an object URL; it does not rebuild the PPTX or copy the whole presentation into a JavaScript array.
+- The service worker URL is versioned (`sw.js?v=2.3.0`) so the browser is prompted to update its cached worker.
 
-## Download path
-The finished presentation is stored in OPFS and served by the same-origin service worker as an attachment. The PPTX is not converted into a Blob URL for download. The only Blob URL used is an internal worker script URL, not the presentation download.
+## Install on GitHub Pages
+Replace these files in the same published folder: `index.html`, `styles.css`, `sw.js`, and `app-v2.3.js`. Delete older `app-v*.js` and `app.js` files. Commit/publish, then close the old tab and reopen the HTTPS site. Test with one small MP4 first.
 
-## Install
-Replace `index.html`, `styles.css`, `sw.js`, and `app-v2.2.js` in the GitHub Pages directory. Delete all older `app-v*.js` files and the old `app.js`. Commit changes. Open the exact HTTPS GitHub Pages site, reload it, then test with one small MP4 first.
+## How to test
+1. Select one small MP4 and create the presentation.
+2. If the primary **Download** link appears, try it first.
+3. If Via reports a download error, return to the page and tap **Alternate download**.
+4. If the app reports an HTTP status/error, send that exact text or a screenshot.
 
-## Verification
-JavaScript syntax and ZIP archive integrity are checked. This is not a real-device Via download certification. If Via still reports "processing blob", capture a screenshot of the exact message and the address bar so we can distinguish a stale page, browser download UI, or the app's own status.
+## Verification and limits
+JavaScript syntax and ZIP packaging are checked. The app has not been certified on the user's Via Browser/device. The alternate object URL is a disk-backed `File` reference, not an in-memory copy, but Via's download manager may still reject object URLs; this is why both paths are provided rather than promising either path works on every WebView.
