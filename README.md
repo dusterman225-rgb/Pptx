@@ -1,24 +1,38 @@
-# Folder to PPTX 1.4 — Android save-flow repair
+# Folder to PPTX 1.5 — Android streaming writer fix
 
-This update is based on the supplied 1.3 project.
+## What was actually fixed
 
-## Why 1.3 showed “Save cancelled”
-The previous code selected `showSaveFilePicker()` whenever the browser exposed that function. Some Android browsers expose the API but reject the actual save request with `AbortError`. Version 1.4 no longer chooses that path on Android.
+Version 1.4 passed the browser's raw `WritableStream` directly into zip.js.
+The zip.js writer interface also requires a writable `size` field. The app now
+passes the explicit writer object `{ writable: destinationStream, size: 0 }`.
+This addresses the reported `Cannot set properties of undefined (setting 'size')`
+failure at ZIP writer initialization.
 
-## What changed
-- Detects Android browsers.
-- On Android, uses StreamSaver streaming download first instead of the native save picker.
-- On desktop, keeps the native save picker where available.
-- Keeps zip.js and the existing sequential MP4-to-PPTX streaming builder.
-- Does not build one giant Blob as a fallback.
-- Gives clearer errors if StreamSaver, service workers, or Web Streams are unavailable.
-- Uses a new JavaScript filename and version query to avoid stale cache.
+The app continues to process the selected MP4 files sequentially and streams
+the resulting PPTX directly to the destination. It does not build the entire
+PPTX as a Blob in memory.
 
-## GitHub Pages update
-Replace `index.html`, `styles.css`, and `README.md`, and add `app-v1.4.js` to the repository root. Delete the older app script files if they are no longer referenced. Commit and wait for Pages to deploy. Then close Markvia completely, reopen it, and reload the site.
+## Update GitHub Pages
 
-## Test
-Start with two small MP4s. Enter a presentation title and tap Create and save. Keep the page open. Check Markvia's download list and Android Downloads.
+1. Download and extract this ZIP.
+2. In your GitHub repository, replace `index.html`, `styles.css`, and `README.md`.
+3. Add the new file `app-v1.5.js`.
+4. Delete the old `app-v1.1.js`, `app-v1.2.js`, `app-v1.3.js`, and `app-v1.4.js`
+   files if they are present (do not delete unrelated files).
+5. Commit the changes.
+6. Open the site in Markvia and reload it. If the old page remains cached, close
+   that tab completely and open the site again.
 
-## Important compatibility note
-StreamSaver relies on service workers, Web Streams, secure HTTPS, and a helper page. Some mobile browsers may block this mechanism. If Markvia blocks it, the app will now report the specific missing capability rather than silently generating a large in-memory file. Streaming reduces memory use but cannot guarantee support on every browser/device. Actual playback compatibility still needs testing in PowerPoint.
+## Important verification note
+
+The reported ZIP-writer initialization defect is fixed in the source. This
+package has passed JavaScript syntax validation and ZIP archive integrity
+validation. It has not been executed on your specific phone/browser, so device
+download compatibility and playback in PowerPoint still need a real-device test.
+
+## Requirements
+
+- Secure HTTPS origin
+- Internet connection to load zip.js and StreamSaver
+- Browser support for service workers and Web Streams for Android streaming
+- MP4 files; H.264 video with AAC audio is recommended for PowerPoint playback
