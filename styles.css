@@ -1,0 +1,14 @@
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--line:#26364d;--text:#f3f6fb;--muted:#a8b5c8;--accent:#7c9cff;--accent2:#263a66}
+body{margin:0;background:radial-gradient(ellipse at top,#172642 0,#0b1220 55%);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh}
+.shell{width:min(760px,100%);margin:auto;padding:30px 18px 24px}
+.top{display:flex;gap:15px;align-items:center;margin:12px 0 28px}.mark{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#8ba8ff,#526ee8);display:grid;place-items:center;font-size:27px;font-weight:800;color:#081226;box-shadow:0 8px 30px #304a9a55}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:#9eb5ff;font-weight:700;margin:0 0 3px}h1{font-size:clamp(27px,6vw,36px);line-height:1.1;margin:0}h2{font-size:19px;margin:0 0 8px}.sub{color:var(--muted);margin:7px 0 0}
+.panel{background:linear-gradient(180deg,#172338,#121d2e);border:1px solid var(--line);border-radius:18px;padding:21px;margin:16px 0;box-shadow:0 12px 36px #0002}
+.muted,.hint{color:var(--muted);font-size:14px}.muted{margin:0 0 17px}.hint{font-size:12px;margin:13px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.button{border:0;border-radius:12px;padding:12px 17px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;min-height:46px}
+.primary{background:#91aaff;color:#09142c}.secondary{background:#263750;color:#edf2ff;border:1px solid #3b5274}.button:disabled{opacity:.4;cursor:not-allowed}.wide{width:100%;margin-top:3px}
+.file-summary{font-size:13px;color:#d8e2f5;margin-top:17px}.file-list{padding-left:20px;margin:8px 0 0;color:#c0cce0;font-size:13px;max-height:150px;overflow:auto}
+.status{font-size:13px;color:#b8c8e6;margin-top:14px;min-height:20px}.progress-track{height:6px;background:#26364d;border-radius:99px;overflow:hidden;margin-top:8px}#progressBar{height:100%;width:0;background:#91aaff;transition:width .2s}
+.note{border:1px solid #3a4962;background:#111b2a;border-radius:14px;padding:16px;color:#c0cce0;font-size:13px}.note strong{color:#f0d99a}.note p{margin:7px 0 0}footer{text-align:center;color:#75849b;font-size:12px;padding:20px 0 4px}
+@media(max-width:480px){.shell{padding:22px 14px}.panel{padding:17px}.actions .button{flex:1}}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Folder to PPTX</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="mark">P</div>
+      <div>
+        <p class="eyebrow">VYQIL • SIMPLE TOOLS</p>
+        <h1>Folder to PPTX</h1>
+        <p class="sub">Turn your MP4 videos into a PowerPoint presentation.</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>1. Choose your videos</h2>
+      <p class="muted">Select MP4 files, or choose a folder on a browser that supports folder selection. Only videos you select are processed.</p>
+      <div class="actions">
+        <label class="button primary" for="videoFiles">Choose MP4 videos</label>
+        <input id="videoFiles" type="file" accept="video/mp4,.mp4" multiple>
+        <label class="button secondary" for="folderFiles">Choose folder</label>
+        <input id="folderFiles" type="file" accept="video/mp4,.mp4" multiple webkitdirectory directory>
+      </div>
+      <p class="hint">On Android, choose “Choose MP4 videos” and select the videos in your file picker. Folder selection depends on browser support.</p>
+      <div id="fileSummary" class="file-summary" aria-live="polite">No videos selected.</div>
+      <ul id="fileList" class="file-list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>2. Create your presentation</h2>
+      <p class="muted">Each video gets its own slide. The slide title comes from the file name, and the MP4 is embedded in the presentation.</p>
+      <button id="createBtn" class="button primary wide" disabled>Create PowerPoint</button>
+      <div id="status" class="status" aria-live="polite">Ready when you are.</div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+    </section>
+
+    <section class="note">
+      <strong>Important compatibility note</strong>
+      <p>Embedded video playback depends on the PowerPoint app and video codec. MP4 files using H.264 video and AAC audio are the safest choice. Test the presentation on your target device before relying on it.</p>
+      <p>This browser version does not upload your videos. Very large presentations may exceed your phone or browser's available memory.</p>
+    </section>
+    <footer>Folder to PPTX 1.0 · Runs in your browser · No account required</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
