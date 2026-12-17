@@ -1,33 +1,26 @@
-# Folder to PPTX 1.0 — Web Edition
+# Folder to PPTX 1.1 — Low-memory Web Edition
 
-A static, browser-based app intended for GitHub Pages. It selects MP4 files and builds a `.pptx` package locally in the browser. No application server or account is required.
+Static GitHub Pages app. Creates a PowerPoint locally and streams its ZIP package directly to a user-selected output file.
 
-## Deploy to GitHub Pages
+## Deploy
+1. Replace the old repository files with `index.html`, `styles.css`, `app.js`, and this README.
+2. Commit to `main`.
+3. Confirm GitHub Pages is set to `main` / `/ (root)` under Settings → Pages.
+4. Reload the published site. If the old version remains, clear the site's cache or hard-refresh.
 
-1. Create a new GitHub repository, for example `folder-to-pptx`.
-2. Upload `index.html`, `styles.css`, and `app.js` to the repository root.
-3. Open **Settings → Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**.
-5. Select the `main` branch and `/ (root)`, then Save.
-6. Wait for GitHub Pages to publish the site and open the URL it provides.
+## Changes in 1.1
+- Presentation title field. The title appears on each slide, is stored in document properties, and becomes the suggested `.pptx` filename.
+- Uses zip.js streaming output and adds MP4 files sequentially through `BlobReader`.
+- No full archive Blob is created in RAM.
+- No video thumbnail decoding or canvas conversion.
+- Uses the browser Save File dialog. No high-memory fallback is attempted if streaming save is unavailable.
 
-## Use
+## Browser / memory notes
+- Use a current Chrome browser that supports `showSaveFilePicker()` and `FileSystemWritableFileStream`.
+- zip.js is loaded from jsDelivr, so internet access is needed to load the library.
+- Files are not uploaded. No backend, analytics, accounts, or ads are included.
+- Streaming substantially reduces peak memory use, but does not guarantee that every device can handle arbitrarily large files. Allow free storage space approximately equal to the combined input video size plus overhead.
+- MP4 playback depends on the PowerPoint client and codecs. H.264 video with AAC audio is recommended. Test on target devices.
+- This starter build has not been certified across all PowerPoint clients.
 
-- On Android, open the Pages URL in Chrome or another modern browser.
-- Tap **Choose MP4 videos** and select the videos in the Android file picker.
-- On desktop, use **Choose folder** if your browser supports the `webkitdirectory` folder picker, or choose multiple videos.
-- Tap **Create PowerPoint**. The `.pptx` downloads to the device.
-
-## Technical notes and limitations
-
-- The app has no backend and does not upload selected video files.
-- JSZip is loaded from jsDelivr CDN, so the first page load needs an internet connection. For a fully self-contained/offline deployment, vendor JSZip locally and update `index.html`.
-- Mobile browsers do not consistently expose directory selection. Multi-file selection is the reliable fallback.
-- Large MP4 files can exceed browser/device memory or download limits. This version stores video entries without recompressing them, but still has to package the resulting PPTX in browser memory.
-- The app does not transcode video. H.264/AAC MP4 is the recommended compatibility target.
-- Embedded-video playback depends on PowerPoint's support for the generated Open XML media relationships and on the target PowerPoint client. Test with sample files on Android PowerPoint and desktop PowerPoint before production use.
-- This is a starter implementation, not a certified or fully compatibility-tested release.
-
-## Privacy
-
-Selected files are read by the browser and packaged locally. No video upload endpoint, analytics, account, or advertising code is included. The JSZip library is downloaded from jsDelivr when the page loads.
+References: https://developer.chrome.com/docs/capabilities/web-apis/file-system-access and https://gildas-lormeau.github.io/zip.js/
